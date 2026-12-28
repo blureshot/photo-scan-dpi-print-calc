@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo and Film Scan DPI Calculator: pixels, print size, TIFF and JPEG size</title>
+<meta name="description" content="Pick an old print, a 35mm or 120 negative or a Polaroid and a scan DPI. See the pixel count, the largest print at 300, 240 and 150 PPI, the TIFF and JPEG file size and the DPI needed for an enlargement. Runs in the browser.">
+<link rel="canonical" href="https://blureshot.github.io/photo-scan-dpi-print-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f766e'/%3E%3Crect x='3' y='4' width='10' height='8' rx='1' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Photo and film scan DPI calculator</h1>
+  <p class="lead">Digitizing a family album, a box of negatives or a stack of Polaroids? Pick the original and the scan resolution to see how many pixels you get, how large you can print it, and how much disk space the archive needs. Everything runs in your browser.</p>
+</header>
+
+<main class="grid">
+  <form id="form" class="card" autocomplete="off">
+    <fieldset>
+      <legend>Original</legend>
+      <label>Format<select id="format" name="format"></select></label>
+      <div id="customBox" class="custom" hidden>
+        <div class="three">
+          <label>Width<input id="w" name="w" inputmode="decimal"></label>
+          <label>Height<input id="h" name="h" inputmode="decimal"></label>
+          <label>Unit<select id="unit" name="unit"><option value="mm">mm</option><option value="in">inches</option></select></label>
+        </div>
+        <p class="hint">Measure the image area, not the paper border or the film rebate.</p>
+      </div>
+      <p class="hint" id="sizeNote"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Scan</legend>
+      <label>Scan resolution, DPI <output id="dpiOut" for="dpiRange"></output>
+        <input id="dpiRange" type="range" min="0" max="6" step="1" aria-label="DPI preset">
+      </label>
+      <div class="presets" id="presets" role="group" aria-label="DPI presets"></div>
+      <label>Or type a value (300 to 4800)<input id="dpi" name="dpi" inputmode="numeric"></label>
+      <label>Color mode<select id="mode" name="mode"></select></label>
+      <label>Number of originals<input id="count" name="count" inputmode="numeric"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Enlargement</legend>
+      <label>I want to print it at<select id="target" name="target"></select></label>
+    </fieldset>
+    <div class="actions">
+      <button type="button" id="copy">Copy summary</button>
+      <button type="button" id="reset" class="ghost">Reset</button>
+      <span id="copied" class="copied" aria-live="polite"></span>
+    </div>
+  </form>
+
+  <section class="card" aria-live="polite">
+    <div class="totals">
+      <div class="big"><span>Pixels</span><strong id="pxDims"></strong><em id="pxMp"></em></div>
+      <div><span>TIFF per image</span><strong id="tiffOne"></strong><em id="tiffAlt"></em></div>
+      <div><span>JPEG per image</span><strong id="jpegOne"></strong><em>estimate</em></div>
+    </div>
+
+    <h2>Largest good print</h2>
+    <div class="table" id="prints"></div>
+
+    <h2>DPI needed for <span id="targetLabel"></span></h2>
+    <div class="table" id="need"></div>
+    <p class="hint" id="needNote"></p>
+
+    <div id="batch" class="batch" hidden>
+      <h2>Whole batch</h2>
+      <p id="batchText"></p>
+    </div>
+  </section>
+</main>
+
+<section class="notes">
+  <h2>How it is calculated</h2>
+  <ul>
+    <li><strong>Pixels</strong> = image size in inches x scan DPI, for each side. A 6 x 4 inch print at 600 DPI is 3,600 x 2,400 pixels.</li>
+    <li><strong>Print size</strong> = pixels / printer PPI. 300 PPI is the usual target for prints you hold in your hand, 240 PPI still looks good for most prints, and 150 PPI is enough for a large print you look at from a few steps away.</li>
+    <li><strong>TIFF</strong> is uncompressed: pixels x bytes per pixel (3 for 24-bit color, 6 for 48-bit, 1 or 2 for grayscale) plus a few KB of header. LZW or ZIP compression makes it smaller, by how much depends on the image.</li>
+    <li><strong>JPEG</strong> is an estimate for high quality settings (about 90 to 95): 1.5 to 4 bits per pixel for color, about a third of that for grayscale. Film grain and fine detail push it to the top of the range.</li>
+    <li><strong>DPI for a print</strong> assumes the original is turned to match the print. When the shapes differ (a 35mm frame is 3:2, an 8 x 10 print is 5:4), "fill" crops the long side and "fit" leaves white borders.</li>
+  </ul>
+  <h2>Things worth knowing before you scan</h2>
+  <ul>
+    <li>Use the scanner's <strong>optical</strong> resolution. Settings above it are interpolated and add pixels without adding detail.</li>
+    <li>A print holds less fine detail than the negative it was made from, and a small negative has to be enlarged a lot. That is why film is scanned at a much higher DPI than prints.</li>
+    <li>Keep one master (TIFF, or the highest quality JPEG if space is tight) and make smaller copies for sharing from it.</li>
+    <li>Name files with what you know (year, place, people) while the album is still in front of you.</li>
+  </ul>
+  <p class="src">Open source, MIT license: <a href="https://github.com/blureshot/photo-scan-dpi-print-calc">github.com/blureshot/photo-scan-dpi-print-calc</a>. Film frame sizes are nominal; actual frames vary a little by camera.</p>
+  <p class="cta-line">Once the photos are scanned, <a class="cta" href="https://erapic.com/?utm_source=github&amp;utm_campaign=photo-scan-dpi-calc">EraPic</a> can repair scratches and fading on old prints and add color, with the first photo free.</p>
+</section>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

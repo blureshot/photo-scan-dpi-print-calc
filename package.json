@@ -1,0 +1,10 @@
+{
+  "name": "photo-scan-dpi-print-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scan DPI calculator for old photos, film negatives and Polaroids: pixels, print size at 300/240/150 PPI, TIFF and JPEG size",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
