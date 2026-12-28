@@ -1,5 +1,7 @@
 # Photo and film scan DPI calculator
 
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/blureshot/photo-scan-dpi-print-calc)
+
 **Open it:** https://blureshot.github.io/photo-scan-dpi-print-calc/
 
 A small calculator for anyone digitizing old family photos, negatives or Polaroids. Pick the original and a scan resolution and it shows:
