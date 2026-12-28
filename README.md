@@ -53,6 +53,28 @@ All constants are at the top of [`calc.js`](calc.js). The scan DPI input is limi
 
 A couple of notes on the page itself: use the scanner's optical resolution, since anything above it is interpolated, and keep one master file to make smaller copies from.
 
+## Command line
+
+Node 18 or newer, no dependencies. Install with Homebrew:
+
+```sh
+brew install blureshot/tap/photo-scan-dpi-print-calc
+scan-dpi 4x6 --dpi 600
+scan-dpi 35mm --dpi 2400 --target 11x14
+scan-dpi custom --w 90 --h 130 --dpi 1200 --json
+scan-dpi --list
+```
+
+Or run it from a clone:
+
+```sh
+git clone https://github.com/blureshot/photo-scan-dpi-print-calc
+cd photo-scan-dpi-print-calc
+node bin/scan-dpi.js --help
+```
+
+`scan-dpi --help` lists every option.
+
 ## Run locally
 
 Open `index.html` in a browser. To run the tests (Node 18 or newer):
@@ -65,7 +87,8 @@ node --test test/*.test.js
 
 - `calc.js`: all the math, no DOM. Works as `window.ScanCalc` in the browser and with `require()` in Node.
 - `app.js`: the form and results.
-- `test/calc.test.js`: unit tests.
+- `bin/scan-dpi.js`: the command line tool.
+- `test/calc.test.js`, `test/cli.test.js`: unit tests.
 
 ---
 
