@@ -211,8 +211,9 @@
 
   var KEYS = ["format", "w", "h", "unit", "dpi", "mode", "count", "target"];
 
+  /* Accepts raw inputs or an already normalized object (calculate().input). */
   function toHash(input) {
-    var n = normalize(input);
+    var n = input && input.wmm != null && input.hmm != null ? input : normalize(input);
     var parts = ["format=" + n.format, "dpi=" + n.dpi, "mode=" + n.mode, "count=" + n.count, "target=" + n.target];
     if (n.format === "custom") {
       var f = n.unit === "in" ? MM_PER_INCH : 1;

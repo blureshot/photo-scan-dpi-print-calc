@@ -157,3 +157,10 @@ test("summary text lists pixels, prints and file sizes", () => {
   assert.match(s, /36 images: TIFF/);
   assert.doesNotMatch(s, /[\u2013\u2014]/);
 });
+
+test("hash from a normalized custom input keeps its size", () => {
+  const r = C.calculate({ format: "custom", w: "3.5", h: "5", unit: "in", dpi: 600 });
+  const h = C.toHash(r.input);
+  assert.match(h, /w=3\.5&h=5&unit=in/);
+  assert.equal(C.calculate(C.fromHash(h)).px.w, 2100);
+});
